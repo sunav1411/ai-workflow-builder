@@ -1,0 +1,119 @@
+@import "@xyflow/react/dist/style.css";
+@import "@uppy/core/css/style.min.css";
+@import "@uppy/dashboard/css/style.min.css";
+@import "tailwindcss";
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #e5e5e5;
+  --font-sans:
+    "Trebuchet MS", "Aptos", "Segoe UI", "Helvetica Neue", Helvetica, sans-serif;
+  --font-mono:
+    "IBM Plex Mono", "Aptos Mono", "Cascadia Code", Consolas, monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.react-flow__attribution {
+  display: none;
+}
+
+.react-flow__controls-button {
+  border: none;
+  background: transparent;
+  color: #a3a3a3;
+}
+
+.react-flow__renderer,
+.react-flow__background {
+  background: #0a0a0a;
+}
+
+.react-flow__background pattern circle {
+  fill: rgba(255, 255, 255, 0.12);
+}
+
+.react-flow__node {
+  background: #1c1c1c;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  color: #e5e5e5;
+  min-width: 280px;
+  font-size: 13px;
+}
+
+.workflow-node-wrapper.node-running::after {
+  position: absolute;
+  inset: -1px;
+  border-radius: 12px;
+  background: transparent;
+  content: "";
+  pointer-events: none;
+  box-shadow: 0 0 0 2px #8b5cf6;
+  animation: pulseBorder 1.2s ease-in-out infinite;
+}
+
+@keyframes pulseBorder {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px #8b5cf6;
+  }
+
+  50% {
+    box-shadow: 0 0 0 6px rgba(139, 92, 246, 0.3);
+  }
+}
+
+.uppy-Dashboard-overlay {
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.uppy-Dashboard-inner {
+  border: 1px solid #2a2a2a;
+  background: #111111;
+}
+
+.uppy-DashboardContent-back,
+.uppy-DashboardContent-addMore,
+.uppy-Dashboard-browse,
+.uppy-Dashboard-note,
+.uppy-Dashboard-close,
+.uppy-Dashboard-poweredBy {
+  color: #d4d4d4;
+}
+
+.uppy-DashboardTab-btn {
+  color: #a3a3a3;
+}
+
+.uppy-DashboardTab-btn[aria-selected="true"] {
+  color: #ffffff;
+}
